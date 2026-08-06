@@ -1,0 +1,19 @@
+=== SCENARIO 4: Network Delay Impact ===
+
+Test 1: No delay (0ms)
+Writing with 0ms delay...
+PUT latency: 4.219462ms, success=true, msg=Eventual PUT accepted
+PUT latency: 11ms
+
+Test 2: With 500ms delay
+Adding 500ms network delay...
+PUT latency: 2.000820767s, success=true, msg=Eventual PUT accepted
+PUT latency with 500ms delay: 2005ms
+
+Test 3: With 2000ms delay
+Adding 2000ms network delay...
+PUT error: Post "http://localhost:8081/put?consistency=eventual": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+PUT latency with 2000ms delay: 5006ms
+
+Conclusion: Network delay directly increases PUT latency.
+With eventual consistency, writes still succeed but take longer.

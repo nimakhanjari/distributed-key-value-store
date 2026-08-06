@@ -1,0 +1,21 @@
+=== SCENARIO 2: Replica Failure ===
+
+PART A: Eventual Consistency with one replica down
+
+Writing to Replica 1 (still alive)
+PUT latency: 11.803108ms, success=true, msg=Eventual PUT accepted
+
+Reading from Replica 3 (still alive) - should see the value
+GET latency: 446.297µs, key=eventual_fail, value=test, version=1
+
+Conclusion: Eventual consistency tolerates replica failure - writes still succeed
+
+PART B: Strong Consistency with majority failure
+
+Strong PUT with all replicas running (should succeed)
+PUT latency: 3.921888ms, success=true, msg=Strong PUT committed
+
+Strong PUT with only primary alive (should FAIL - majority lost)
+PUT latency: 10.485629ms, success=false, msg=Majority write failed
+
+Conclusion: Strong consistency requires majority (2/3) replicas to be alive

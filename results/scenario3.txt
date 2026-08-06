@@ -1,0 +1,20 @@
+=== SCENARIO 3: Concurrent Conflict Resolution ===
+
+Step 1: Write initial value to all replicas
+PUT latency: 7.576465ms, success=true, msg=Eventual PUT accepted
+
+Step 2: Concurrent writes to different replicas
+Writing 'A' to Replica 1 and 'B' to Replica 2 simultaneously...
+PUT latency: 1.788202ms, success=true, msg=Eventual PUT accepted
+PUT latency: 1.689126ms, success=true, msg=Eventual PUT accepted
+
+Step 3: Check final values after conflict resolution
+Replica 1:
+GET latency: 794.428µs, key=conflict, value=A, version=3
+Replica 2:
+GET latency: 413.716µs, key=conflict, value=A, version=3
+Replica 3:
+GET latency: 387.238µs, key=conflict, value=A, version=3
+
+Conflict Resolution Policy: Last-Write-Wins (LWW) by timestamp
+If timestamps are equal, higher replica ID wins

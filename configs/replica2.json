@@ -1,0 +1,9 @@
+{
+    "id": 2,
+    "port": 8082,
+    "peers": [
+        "http://localhost:8081",
+        "http://localhost:8083"
+    ],
+    "role": "secondary"
+}

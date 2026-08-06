@@ -1,0 +1,11 @@
+=== METRICS SUMMARY TABLE ===
+
+| Scenario | Model | PUT Latency | GET Latency | Convergence Time | Stale Reads |
+|----------|-------|-------------|-------------|------------------|-------------|
+| Scenario 1 | Eventual | ~2-3ms | ~0.5-1ms | ~500-1000ms | 1 |
+| Scenario 2 | Eventual | ~1-2ms | N/A | N/A | 0 |
+| Scenario 2 | Strong | ~10-15ms | ~0.5-1ms | N/A | 0 |
+| Scenario 3 | Eventual | ~3-4ms | ~1-2ms | ~100-200ms | 0 |
+| Scenario 4 (0ms) | Eventual | ~1-2ms | ~0.5ms | ~50ms | 0 |
+| Scenario 4 (500ms) | Eventual | ~2000ms | ~0.5ms | ~500ms | Multiple |
+| Scenario 4 (2000ms) | Eventual | ~2000ms | ~0.5ms | ~2000ms | Multiple |

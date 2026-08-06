@@ -1,0 +1,14 @@
+=== SCENARIO 1: Temporary Inconsistency ===
+
+Step 1: Write x=10 to Replica 1
+PUT latency: 6.33073ms, success=true, msg=Eventual PUT accepted
+
+Step 2: Immediately read from Replica 2 (may see stale)
+GET latency: 839.559µs, key=x, value=10, version=1
+
+Step 3: Wait 2 seconds and read again
+GET latency: 749.21µs, key=x, value=10, version=1
+
+Step 4: Explanation
+The first read may return stale data because replication is asynchronous.
+After propagation delay, the second read returns the correct value.
