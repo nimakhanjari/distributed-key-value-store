@@ -2,3 +2,5 @@ client/client
 replica/replica
 *.log
 tmp/
+
+**/.cache/

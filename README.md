@@ -31,3 +31,7 @@ Distributed consistency, replication, concurrent Go services, HTTP APIs, failure
 ## Limitations
 
 This is an educational system: it does not implement durable storage, leader election, formal consensus, authenticated transport, or clock synchronization.
+
+## Verification and consistency scope
+
+Run `go test ./...` for the store regression tests (version ordering, timestamp conflict resolution, and replica-ID tie-breaking). The API term `strong` means the project's primary-routed, majority-acknowledged write mode; it is not a guarantee of linearizability or consensus. Primary reads use local state, and failed writes are not rolled back on peers.
